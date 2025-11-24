@@ -1,6 +1,3 @@
-Aqui está **todo o README.md completamente dentro de um único bloco de código**, sem nada fora dele:
-
-```markdown
 # 📚 Projeto Pluma
 
 Plataforma web para democratização e venda de obras de autores nacionais independentes.
@@ -25,11 +22,9 @@ Instale via Microsoft Store:
 ### Opção B (Via terminal)
 No PowerShell como Administrador:
 
-```
-
+~~~bash
 wsl --install
-
-```
+~~~
 
 ---
 
@@ -51,22 +46,18 @@ Abra o terminal **Ubuntu (WSL)** e execute os comandos **na ordem abaixo**.
 
 ## 1. Clonar o Repositório
 
-```
-
-git clone [https://github.com/seu-usuario/projeto-pluma.git](https://github.com/seu-usuario/projeto-pluma.git)
+~~~bash
+git clone https://github.com/seu-usuario/projeto-pluma.git
 cd projeto-pluma
-
-```
+~~~
 
 ---
 
 ## 2. Configurar Variáveis de Ambiente
 
-```
-
+~~~bash
 cp .env.example .env
-
-```
+~~~
 
 ---
 
@@ -74,26 +65,22 @@ cp .env.example .env
 
 Como o Laravel Sail ainda não está disponível, use um contêiner temporário para instalar as dependências:
 
-```
-
-docker run --rm 
--u "$(id -u):$(id -g)" 
--v "$(pwd):/var/www/html" 
--w /var/www/html 
-laravelsail/php82-composer:latest 
-composer install --ignore-platform-reqs
-
-```
+~~~bash
+docker run --rm \
+    -u "$(id -u):$(id -g)" \
+    -v "$(pwd):/var/www/html" \
+    -w /var/www/html \
+    laravelsail/php82-composer:latest \
+    composer install --ignore-platform-reqs
+~~~
 
 ---
 
 ## 4. Subir o Ambiente Docker
 
-```
-
+~~~bash
 ./vendor/bin/sail up -d
-
-```
+~~~
 
 Aguarde os contêineres ficarem **Started** ou **Healthy**.
 
@@ -101,33 +88,27 @@ Aguarde os contêineres ficarem **Started** ou **Healthy**.
 
 ## 5. Gerar a Chave da Aplicação
 
-```
-
+~~~bash
 ./vendor/bin/sail artisan key:generate
-
-```
+~~~
 
 ---
 
 ## 6. Instalar Dependências do Front-end (CSS/JS)
 
-```
-
+~~~bash
 ./vendor/bin/sail npm install
 ./vendor/bin/sail npm run build
-
-```
+~~~
 
 ---
 
 ## 7. Configurar Banco de Dados e Imagens
 
-```
-
+~~~bash
 ./vendor/bin/sail artisan migrate:fresh --seed
 ./vendor/bin/sail artisan storage:link
-
-```
+~~~
 
 ---
 
@@ -153,32 +134,24 @@ Você também pode criar um usuário **Leitor**, clicando em *Cadastrar* na tela
 # 🛠️ Comandos Úteis
 
 **Parar servidor**
-```
-
+~~~bash
 ./vendor/bin/sail stop
-
-```
+~~~
 
 **Iniciar servidor**
-```
-
+~~~bash
 ./vendor/bin/sail up -d
-
-```
+~~~
 
 **Recompilar assets**
-```
-
+~~~bash
 ./vendor/bin/sail npm run build
-
-```
+~~~
 
 **Acessar container (modo shell)**
-```
-
+~~~bash
 ./vendor/bin/sail shell
-
-```
+~~~
 
 ---
 
@@ -187,4 +160,3 @@ Você também pode criar um usuário **Leitor**, clicando em *Cadastrar* na tela
 Projeto desenvolvido para o curso de **Análise e Desenvolvimento de Sistemas**, com foco na democratização da publicação e venda de obras de autores nacionais independentes.
 
 ---
-```
