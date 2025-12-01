@@ -73,7 +73,7 @@
                         <!-- Capa -->
                         <div class="h-64 bg-gradient-to-br from-purple-100 to-indigo-100 flex items-center justify-center overflow-hidden relative">
                             @if($book->cover_image)
-                                <img src="{{ $book->cover_image_url }}" alt="{{ $book->title }}" class="h-full w-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <img src="{{ asset('storage/' . $book->cover_image) }}" alt="{{ $book->title }}" class="h-full w-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                                 <span class="text-gray-400 text-6xl" style="display: none;">📖</span>
                             @else
                                 <span class="text-gray-400 text-6xl">📖</span>
@@ -94,7 +94,7 @@
                                 <h2 class="text-xl font-bold mb-2 text-gray-900 leading-tight line-clamp-2">{{ $book->title }}</h2>
                                 <p class="text-gray-600 text-sm mb-4 line-clamp-3">{{ Str::limit($book->description, 100) }}</p>
                                 <p class="text-sm text-gray-500 mb-4">
-                                    Por <span class="font-semibold text-purple-600">{{ $book->author->name }}</span>
+                                    Por <span class="font-semibold text-purple-600">{{ explode(' ', $book->author->name)[0] }}</span>
                                 </p>
                             </div>
                             <a href="{{ route('books.show', $book->id) }}" class="block w-full text-center bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-semibold py-3 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg">
@@ -114,5 +114,12 @@
             </div>
         @endif
     </div>
+    
+    <!-- Footer Simples -->
+    <footer class="bg-white border-t border-purple-50 mt-12 py-8">
+        <div class="container mx-auto px-4 text-center text-gray-400 text-sm">
+            <p>&copy; {{ date('Y') }} Projeto Pluma. Valorizando a literatura independente.</p>
+        </div>
+    </footer>
 </body>
 </html>
