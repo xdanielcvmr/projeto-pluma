@@ -24,6 +24,6 @@ class DatabaseSeeder extends Seeder
     ]);
 
     // 2. Cria 20 livros aleatórios com autores aleatórios
-    \App\Models\Book::factory(20)->create();
+    \App\Models\Book::factory(0)->create();
 }
 }

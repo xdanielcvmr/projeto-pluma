@@ -11,30 +11,33 @@ Tudo roda em contêineres isolados.
 
 Antes de começar, certifique-se de que seu computador possui:
 
-- **Windows 10/11 (atualizado)**
-- **WSL 2 instalado e configurado**
+-   **Windows 10/11 (atualizado)**
+-   **WSL 2 instalado e configurado**
 
 ### Opção A (Recomendada)
+
 Instale via Microsoft Store:
-- Ubuntu  
-- Windows Terminal
+
+-   Ubuntu
+-   Windows Terminal
 
 ### Opção B (Via terminal)
+
 No PowerShell como Administrador:
 
-~~~bash
+```bash
 wsl --install
-~~~
+```
 
 ---
 
-- **Docker Desktop instalado e rodando**
+-   **Docker Desktop instalado e rodando**
 
-  > Vá em:  
-  > *Docker Desktop > Settings > Resources > WSL Integration*  
-  > Garanta que **Ubuntu** está marcado.
+    > Vá em:  
+    > _Docker Desktop > Settings > Resources > WSL Integration_  
+    > Garanta que **Ubuntu** está marcado.
 
-- **Git instalado**
+-   **Git instalado**
 
 ---
 
@@ -46,18 +49,18 @@ Abra o terminal **Ubuntu (WSL)** e execute os comandos **na ordem abaixo**.
 
 ## 1. Clonar o Repositório
 
-~~~bash
+```bash
 git clone https://github.com/seu-usuario/projeto-pluma.git
 cd projeto-pluma
-~~~
+```
 
 ---
 
 ## 2. Configurar Variáveis de Ambiente
 
-~~~bash
+```bash
 cp .env.example .env
-~~~
+```
 
 ---
 
@@ -65,22 +68,22 @@ cp .env.example .env
 
 Como o Laravel Sail ainda não está disponível, use um contêiner temporário para instalar as dependências:
 
-~~~bash
+```bash
 docker run --rm \
     -u "$(id -u):$(id -g)" \
     -v "$(pwd):/var/www/html" \
     -w /var/www/html \
     laravelsail/php82-composer:latest \
     composer install --ignore-platform-reqs
-~~~
+```
 
 ---
 
 ## 4. Subir o Ambiente Docker
 
-~~~bash
+```bash
 ./vendor/bin/sail up -d
-~~~
+```
 
 Aguarde os contêineres ficarem **Started** ou **Healthy**.
 
@@ -88,27 +91,27 @@ Aguarde os contêineres ficarem **Started** ou **Healthy**.
 
 ## 5. Gerar a Chave da Aplicação
 
-~~~bash
+```bash
 ./vendor/bin/sail artisan key:generate
-~~~
+```
 
 ---
 
 ## 6. Instalar Dependências do Front-end (CSS/JS)
 
-~~~bash
+```bash
 ./vendor/bin/sail npm install
 ./vendor/bin/sail npm run build
-~~~
+```
 
 ---
 
 ## 7. Configurar Banco de Dados e Imagens
 
-~~~bash
+```bash
 ./vendor/bin/sail artisan migrate:fresh --seed
 ./vendor/bin/sail artisan storage:link
-~~~
+```
 
 ---
 
@@ -116,42 +119,46 @@ Aguarde os contêineres ficarem **Started** ou **Healthy**.
 
 Acesse no navegador:
 
-👉 **http://localhost**
+👉 **http://localhost:3333**
 
 ---
 
 # 🔐 Credenciais de Acesso (Ambiente de Testes)
 
-**Autor Padrão**
+**Autor Padrão**12345678
 
-- **E-mail:** teste@teste.com  
-- **Senha:** 12345678  
+-   **E-mail:** teste@teste.com
+-   **Senha:** 12345678
 
-Você também pode criar um usuário **Leitor**, clicando em *Cadastrar* na tela de login.
+Você também pode criar um usuário **Leitor**, clicando em _Cadastrar_ na tela de login.
 
 ---
 
 # 🛠️ Comandos Úteis
 
 **Parar servidor**
-~~~bash
+
+```bash
 ./vendor/bin/sail stop
-~~~
+```
 
 **Iniciar servidor**
-~~~bash
+
+```bash
 ./vendor/bin/sail up -d
-~~~
+```
 
 **Recompilar assets**
-~~~bash
+
+```bash
 ./vendor/bin/sail npm run build
-~~~
+```
 
 **Acessar container (modo shell)**
-~~~bash
+
+```bash
 ./vendor/bin/sail shell
-~~~
+```
 
 ---
 
